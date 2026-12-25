@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Groups, IDF &amp; Camps — GO.Land</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @keyframes pulseRing { 0% { transform: scale(0.95); opacity: 0.7; } 70% { transform: scale(1.28); opacity: 0; } 100% { transform: scale(1.28); opacity: 0; } }
+    .animate-pulse-ring { animation: pulseRing 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+    @media (prefers-reduced-motion: reduce) { .animate-pulse-ring { animation: none !important; } }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen w-full max-w-md mx-auto bg-surface relative overflow-x-hidden flex flex-col">
+
+    <header class="sticky top-0 z-40 bg-surface-container-low border-b border-outline-variant px-page-margin py-3 flex items-center justify-between gap-gutter-sm shadow-sm">
+      <a href="../home/GO.LandHome.html" class="flex items-center gap-gutter-sm rounded-md">
+        <div class="w-9 h-9 rounded-full bg-primary flex items-center justify-center text-on-primary">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">groups</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-headline text-headline-md text-on-surface leading-none" dir="ltr">GO.Land</span>
+          <span class="font-label text-label-sm text-primary">Katzrin · Golan Heights</span>
+        </div>
+      </a>
+      <div class="flex items-center gap-gutter-sm">
+        <button id="langToggle" type="button" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-surface-container-high border border-outline-variant text-on-surface active:scale-95 transition-transform duration-state-change">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">translate</span>
+          <span class="font-label text-label-sm">עב / EN</span>
+        </button>
+        <button id="menuOpenBtn" type="button" aria-label="Open navigation menu" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-container-high text-on-surface hover:bg-primary hover:text-on-primary active:scale-95 transition-transform duration-state-change">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </header>
+
+    <div id="mobileDrawer" hidden class="fixed inset-0 z-50 flex justify-end">
+      <div id="drawerBackdrop" class="fixed inset-0 bg-basalt-deep/60"></div>
+      <nav aria-label="Main navigation" class="relative z-10 w-80 max-w-full bg-surface-container-low min-h-screen p-gutter-lg flex flex-col gap-gutter-md shadow-xl border-l border-outline-variant overflow-y-auto">
+        <div class="flex items-center justify-between pb-gutter-sm border-b border-outline-variant">
+          <span class="font-headline text-headline-md text-on-surface" dir="ltr">GO.Land</span>
+          <button id="menuCloseBtn" type="button" aria-label="Close navigation menu" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-container-high text-on-surface">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <ul class="flex flex-col gap-gutter-xs font-label text-label-lg">
+          <li><a href="../home/GO.LandHome.html" class="block px-3 py-2.5 rounded-DEFAULT hover:bg-surface-container-high">Home</a></li>
+          <li><a href="../bowling/Bowling.html" class="block px-3 py-2.5 rounded-DEFAULT hover:bg-surface-container-high">Bowling</a></li>
+          <li><a href="../vr-arena/VRArena.html" class="block px-3 py-2.5 rounded-DEFAULT hover:bg-surface-container-high">VR Arena</a></li>
+          <li><a href="../laser-tag/LaserTag.html" class="block px-3 py-2.5 rounded-DEFAULT hover:bg-surface-container-high">Laser Tag</a></li>
+          <li><a href="../parties/Parties.html" class="block px-3 py-2.5 rounded-DEFAULT hover:bg-surface-container-high">Parties</a></li>
+          <li><a href="../groups-events/GroupsEvents.html" class="block px-3 py-2.5 rounded-DEFAULT bg-gold-container/50 text-on-gold-container">Groups &amp; Events</a></li>
+          <li><a href="../food-bar/FoodBar.html" class="block px-3 py-2.5 rounded-DEFAULT hover:bg-surface-container-high">Food &amp; Bar</a></li>
+          <li><a href="../prices-hours/PricesHours.html" class="block px-3 py-2.5 rounded-DEFAULT hover:bg-surface-container-high">Prices &amp; Hours</a></li>
+          <li><a href="../contact-about/ContactAbout.html" class="block px-3 py-2.5 rounded-DEFAULT hover:bg-surface-container-high">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <main class="flex-1 flex flex-col gap-gutter-xl pb-24">
+      <!-- Section Switcher Tabs -->
+      <section class="px-page-margin pt-gutter-md flex flex-col gap-gutter-md">
+        <div role="tablist" class="flex gap-gutter-xs overflow-x-auto pb-1">
+          <button type="button" data-grp="corp" class="grp-tab shrink-0 px-3.5 py-2 rounded-full bg-primary text-on-primary font-label text-label-sm">Groups &amp; Corporate</button>
+          <button type="button" data-grp="idf" class="grp-tab shrink-0 px-3.5 py-2 rounded-full bg-surface-container-high text-on-surface font-label text-label-sm">Soldiers &amp; IDF</button>
+          <button type="button" data-grp="camps" class="grp-tab shrink-0 px-3.5 py-2 rounded-full bg-surface-container-high text-on-surface font-label text-label-sm">Camps</button>
+        </div>
+
+        <!-- Corporate & Groups -->
+        <div id="panel-corp" class="grp-panel flex flex-col gap-gutter-md">
+          <h1 class="font-headline text-display-lg-mobile text-on-surface text-balance" data-design-text-token="display-lg-mobile">Get your people talking.</h1>
+          <p class="font-body text-body-lg text-on-surface-variant" data-design-text-token="body-lg">
+            Bowling and laser tag are the easiest team-builders there are: everyone can play, and everyone ends up laughing.
+          </p>
+
+          <article class="rounded-lg bg-surface-container-low p-gutter-md border border-outline-variant shadow-sm flex flex-col gap-gutter-sm">
+            <div class="flex items-start justify-between">
+              <div>
+                <h2 class="font-title text-title-lg text-on-surface">Corporate Event</h2>
+                <p class="font-body text-body-md text-on-surface-variant">2 hours · up to 10 adults</p>
+              </div>
+              <span class="font-mono text-mono-md text-primary tabular-nums">₪1,300</span>
+            </div>
+            <p class="font-body text-body-md text-on-surface">
+              1 hour of bowling, a laser tag game per person, a hamburger and two large sodas each. Add a VR game for the group: +₪375.
+            </p>
+          </article>
+
+          <article class="rounded-lg bg-surface-container p-gutter-md border border-outline-variant flex flex-col gap-gutter-xs">
+            <h3 class="font-title text-title-md text-on-surface">Schools, Youth &amp; Sponsorships</h3>
+            <p class="font-body text-body-md text-on-surface">
+              Larger groups can combine packages, book a custom event, or book the whole venue. We also host schools, youth movements, and end-of-year events. Local businesses can sponsor a Wine &amp; Bowl or Beer &amp; Bowl night or advertise on our scoring screens.
+            </p>
+          </article>
+        </div>
+
+        <!-- Soldiers & IDF -->
+        <div id="panel-idf" hidden class="grp-panel flex flex-col gap-gutter-md">
+          <h1 class="font-headline text-display-lg-mobile text-on-surface text-balance">Your evening off, sorted.</h1>
+          <p class="font-body text-body-lg text-on-surface-variant">
+            Serving in the Golan? Come bowl, play laser tag or VR, and grab a burger with your friends.
+          </p>
+          <div class="rounded-xl bg-secondary-container text-on-secondary-container p-gutter-lg border border-outline-variant flex flex-col gap-gutter-xs">
+            <span class="font-mono text-headline-md tabular-nums">30% OFF</span>
+            <p class="font-body text-body-md">Soldiers get 30% off with valid IDF ID.</p>
+          </div>
+          <article class="rounded-lg bg-surface-container-low p-gutter-md border border-outline-variant">
+            <h2 class="font-title text-title-lg text-on-surface mb-1">Unit outings &amp; gibushim</h2>
+            <p class="font-body text-body-md text-on-surface">Bring 20 to 50 soldiers for laser tag, bowling, VR and food.</p>
+          </article>
+        </div>
+
+        <!-- Camps -->
+        <div id="panel-camps" hidden class="grp-panel flex flex-col gap-gutter-md">
+          <h1 class="font-headline text-display-lg-mobile text-on-surface text-balance">Holiday mornings, handled.</h1>
+          <article class="rounded-lg bg-surface-container-low p-gutter-md border border-outline-variant shadow-sm flex flex-col gap-gutter-sm">
+            <div class="flex items-start justify-between">
+              <div>
+                <h2 class="font-title text-title-lg text-on-surface">Bowling &amp; Gaming Camps</h2>
+                <p class="font-body text-body-md text-on-surface-variant">Sun–Thu · 9:00 AM – 12:00 PM</p>
+              </div>
+              <span class="font-mono text-mono-md text-primary tabular-nums">₪400 / wk</span>
+            </div>
+            <p class="font-body text-body-md text-on-surface">
+              During summer vacation (7 weeks), Chanukah and the week before Pesach. Kids get bowling instruction, VR arena time and snacks, in groups by grade: 3–4, 5–6, 7–8 and 9–10 (minimum 5 children per group).
+            </p>
+          </article>
+        </div>
+
+        <a href="../contact-about/ContactAbout.html" class="w-full text-center py-3.5 rounded-full bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container active:scale-95 transition-transform duration-state-change">
+          Plan an Event with Us
+        </a>
+      </section>
+    </main>
+
+    <footer class="bg-inverse-surface text-inverse-on-surface px-page-margin py-gutter-xl flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between">
+        <span class="font-headline text-headline-md" dir="ltr">GO.Land</span>
+        <a href="https://waze.com/ul?q=Delek%20Mall%20Katzrin" target="_blank" rel="noopener" class="px-3.5 py-2 rounded-full bg-primary text-on-primary font-label text-label-sm">Open in Waze</a>
+      </div>
+      <span class="font-body text-body-md">Delek Mall, Katzrin · +972-58-497-6543</span>
+    </footer>
+
+    <a href="https://wa.me/972584976543" target="_blank" rel="noopener" aria-label="Chat with GO.Land on WhatsApp" class="fixed bottom-5 right-5 z-40 inline-flex items-center justify-center w-14 h-14 rounded-full bg-secondary text-on-secondary shadow-xl hover:scale-110 active:scale-95 transition-transform duration-state-change">
+      <span class="animate-pulse-ring absolute inset-0 rounded-full bg-secondary"></span>
+      <span class="material-symbols-outlined text-headline-md relative" aria-hidden="true">chat</span>
+    </a>
+  </div>
+
+  <script>
+    (function () {
+      const drawer = document.getElementById('mobileDrawer');
+      document.getElementById('menuOpenBtn')?.addEventListener('click', () => { drawer.hidden = false; });
+      document.getElementById('menuCloseBtn')?.addEventListener('click', () => { drawer.hidden = true; });
+      document.getElementById('drawerBackdrop')?.addEventListener('click', () => { drawer.hidden = true; });
+      document.getElementById('langToggle')?.addEventListener('click', () => {
+        const html = document.documentElement;
+        html.setAttribute('dir', html.getAttribute('dir') === 'rtl' ? 'ltr' : 'rtl');
+      });
+
+      const tabs = document.querySelectorAll('.grp-tab');
+      const panels = document.querySelectorAll('.grp-panel');
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const target = tab.getAttribute('data-grp');
+          tabs.forEach((t) => {
+            const active = t === tab;
+            t.classList.toggle('bg-primary', active);
+            t.classList.toggle('text-on-primary', active);
+            t.classList.toggle('bg-surface-container-high', !active);
+            t.classList.toggle('text-on-surface', !active);
+          });
+          panels.forEach((p) => { p.hidden = p.id !== 'panel-' + target; });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

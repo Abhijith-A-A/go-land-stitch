@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bowling — GO.Land</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @keyframes kenBurnsWarm { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+    @keyframes pinRock { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+    @keyframes pulseRing { 0% { transform: scale(0.95); opacity: 0.7; } 70% { transform: scale(1.28); opacity: 0; } 100% { transform: scale(1.28); opacity: 0; } }
+    .animate-ken-burns { animation: kenBurnsWarm 14s ease-in-out infinite; }
+    .animate-pin-rock { animation: pinRock 2.8s ease-in-out infinite; }
+    .animate-pulse-ring { animation: pulseRing 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+    @media (prefers-reduced-motion: reduce) { .animate-ken-burns, .animate-pin-rock, .animate-pulse-ring { animation: none !important; } }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen w-full max-w-md mx-auto bg-surface relative overflow-x-hidden flex flex-col">
+
+    <!-- Shared Sticky Lodge Header -->
+    <header class="sticky top-0 z-40 bg-surface-container-low border-b border-outline-variant px-page-margin py-3 flex items-center justify-between gap-gutter-sm shadow-sm">
+      <a href="../home/GO.LandHome.html" class="flex items-center gap-gutter-sm rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        <svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true" class="shrink-0">
+          <circle cx="18" cy="18" r="17" class="fill-primary" />
+          <path d="M18 7C16.2 7 15 9.2 15 11.5C15 13 15.8 14 15.8 15C15.8 16.5 14 18.5 14 22.5C14 25.5 15.6 28 18 28C20.4 28 22 25.5 22 22.5C22 18.5 20.2 16.5 20.2 15C20.2 14 21 13 21 11.5C21 9.2 19.8 7 18 7Z" class="fill-gold-container animate-pin-rock" style="transform-box: fill-box; transform-origin: center;" />
+          <rect x="15.2" y="13.5" width="5.6" height="1.6" rx="0.8" class="fill-primary" />
+        </svg>
+        <div class="flex flex-col">
+          <span class="font-headline text-headline-md text-on-surface leading-none tracking-tight" dir="ltr" data-design-text-token="headline-md">GO.Land</span>
+          <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">Katzrin · Golan Heights</span>
+        </div>
+      </a>
+      <div class="flex items-center gap-gutter-sm">
+        <button id="langToggle" type="button" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-surface-container-high border border-outline-variant text-on-surface hover:bg-gold-container active:scale-95 transition-transform transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">translate</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">עב / EN</span>
+        </button>
+        <button id="menuOpenBtn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open navigation menu" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-container-high text-on-surface hover:bg-primary hover:text-on-primary active:scale-95 transition-transform transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Mobile Drawer -->
+    <div id="mobileDrawer" hidden class="fixed inset-0 z-50 flex justify-end">
+      <div id="drawerBackdrop" class="fixed inset-0 bg-basalt-deep/60"></div>
+      <nav aria-label="Main navigation" class="relative z-10 w-80 max-w-full bg-surface-container-low min-h-screen p-gutter-lg flex flex-col gap-gutter-md shadow-xl border-l border-outline-variant overflow-y-auto">
+        <div class="flex items-center justify-between pb-gutter-sm border-b border-outline-variant">
+          <span class="font-headline text-headline-md text-on-surface" dir="ltr" data-design-text-token="headline-md">GO.Land</span>
+          <button id="menuCloseBtn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Close navigation menu" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-container-high text-on-surface hover:bg-primary hover:text-on-primary active:scale-95 transition-transform transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <ul class="flex flex-col gap-gutter-xs">
+          <li><a href="../home/GO.LandHome.html" class="flex items-center justify-between px-3 py-2.5 rounded-DEFAULT hover:bg-surface-container-high text-on-surface font-label text-label-lg"><span>Home</span><span class="material-symbols-outlined text-title-md" aria-hidden="true">home</span></a></li>
+          <li><a href="../bowling/Bowling.html" class="flex items-center justify-between px-3 py-2.5 rounded-DEFAULT bg-gold-container/50 text-on-gold-container font-label text-label-lg"><span>Bowling</span><span class="material-symbols-outlined text-title-md" aria-hidden="true">sports_baseball</span></a></li>
+          <li><a href="../vr-arena/VRArena.html" class="flex items-center justify-between px-3 py-2.5 rounded-DEFAULT hover:bg-surface-container-high text-on-surface font-label text-label-lg"><span>VR Arena</span><span class="material-symbols-outlined text-title-md" aria-hidden="true">view_in_ar</span></a></li>
+          <li><a href="../laser-tag/LaserTag.html" class="flex items-center justify-between px-3 py-2.5 rounded-DEFAULT hover:bg-surface-container-high text-on-surface font-label text-label-lg"><span>Laser Tag</span><span class="material-symbols-outlined text-title-md" aria-hidden="true">bolt</span></a></li>
+          <li><a href="../parties/Parties.html" class="flex items-center justify-between px-3 py-2.5 rounded-DEFAULT hover:bg-surface-container-high text-on-surface font-label text-label-lg"><span>Parties</span><span class="material-symbols-outlined text-title-md" aria-hidden="true">cake</span></a></li>
+          <li><a href="../groups-events/GroupsEvents.html" class="flex items-center justify-between px-3 py-2.5 rounded-DEFAULT hover:bg-surface-container-high text-on-surface font-label text-label-lg"><span>Groups &amp; Events</span><span class="material-symbols-outlined text-title-md" aria-hidden="true">groups</span></a></li>
+          <li><a href="../food-bar/FoodBar.html" class="flex items-center justify-between px-3 py-2.5 rounded-DEFAULT hover:bg-surface-container-high text-on-surface font-label text-label-lg"><span>Food &amp; Bar</span><span class="material-symbols-outlined text-title-md" aria-hidden="true">lunch_dining</span></a></li>
+          <li><a href="../prices-hours/PricesHours.html" class="flex items-center justify-between px-3 py-2.5 rounded-DEFAULT hover:bg-surface-container-high text-on-surface font-label text-label-lg"><span>Prices &amp; Hours</span><span class="material-symbols-outlined text-title-md" aria-hidden="true">schedule</span></a></li>
+          <li><a href="../contact-about/ContactAbout.html" class="flex items-center justify-between px-3 py-2.5 rounded-DEFAULT hover:bg-surface-container-high text-on-surface font-label text-label-lg"><span>Contact</span><span class="material-symbols-outlined text-title-md" aria-hidden="true">call</span></a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <main class="flex-1 flex flex-col gap-gutter-xl pb-24">
+      <!-- Hero -->
+      <section class="px-page-margin pt-gutter-md flex flex-col gap-gutter-md">
+        <div class="relative rounded-xl overflow-hidden shadow-lg border-2 border-outline-variant bg-basalt-deep">
+          <img src="../../images/pillar_bowling.jpg" alt="10 modern bowling lanes inside GO.Land lodge" class="w-full h-52 object-cover animate-ken-burns">
+          <div class="absolute inset-0 bg-gradient-to-t from-basalt-deep/85 via-transparent to-transparent"></div>
+          <span class="absolute bottom-3 left-3 px-3 py-1 rounded-full bg-gold-container text-on-gold-container font-label text-label-sm" data-design-text-token="label-sm">10 Modern Lanes · Shoes Included</span>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <h1 class="font-headline text-display-lg-mobile text-on-surface text-balance" data-design-text-token="display-lg-mobile">
+            Ten lanes. Every age. Shoes included.
+          </h1>
+          <p class="font-body text-body-lg text-on-surface-variant text-pretty" data-design-text-token="body-lg">
+            Our ten modern lanes have electronic scoring, comfortable lane seating and balls for every age and skill level, from first-timers to league regulars. Shoe rental is included in every price, and food and drinks come straight to your lane.
+          </p>
+        </div>
+
+        <div class="flex items-center justify-between p-gutter-md rounded-lg bg-surface-container border border-outline-variant">
+          <div>
+            <span class="font-label text-label-sm text-on-surface-variant block" data-design-text-token="label-sm">Per game per person</span>
+            <span class="font-mono text-mono-md text-primary tabular-nums" data-design-text-token="mono-md">₪40 peak / ₪35 off-peak</span>
+          </div>
+          <a href="../prices-hours/PricesHours.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="px-gutter-md py-2.5 rounded-full bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container active:scale-95 transition-transform transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">See Hours</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Specials & Leagues -->
+      <section class="px-page-margin flex flex-col gap-gutter-md">
+        <h2 class="font-headline text-headline-lg-mobile text-on-surface" data-design-text-token="headline-lg-mobile">Lodge Bowling Specials</h2>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-surface-container-low p-gutter-md border border-outline-variant shadow-sm hover:-translate-y-0.5 transition-transform duration-state-change flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">3-Hour Power Play!</h3>
+            <span class="font-mono text-mono-md text-primary tabular-nums" data-design-text-token="mono-md">₪80 / person</span>
+          </div>
+          <p class="font-body text-body-md text-on-surface" data-design-text-token="body-md">
+            Unlimited bowling Sunday to Thursday, 1:00 to 4:00 PM. Perfect for retirees, parents with little ones, students and anyone who works from home. (Not available during summer or school holidays.)
+          </p>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-surface-container-low p-gutter-md border border-outline-variant shadow-sm hover:-translate-y-0.5 transition-transform duration-state-change flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Bowling League</h3>
+            <span class="font-mono text-mono-md text-primary tabular-nums" data-design-text-token="mono-md">₪500 / month</span>
+          </div>
+          <p class="font-body text-body-md text-on-surface" data-design-text-token="body-md">
+            Mondays and Wednesdays, 7:00 to 10:00 PM. Unlimited league bowling all month long.
+          </p>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-surface-container-low p-gutter-md border border-outline-variant shadow-sm hover:-translate-y-0.5 transition-transform duration-state-change flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Erev Shabbat Bowling!</h3>
+            <span class="font-mono text-mono-md text-primary tabular-nums" data-design-text-token="mono-md">₪250</span>
+          </div>
+          <p class="font-body text-body-md text-on-surface" data-design-text-token="body-md">
+            Summer Fridays: a family of four gets one game of bowling, two hamburgers and two hotdogs.
+          </p>
+        </article>
+      </section>
+
+      <!-- Interactive Punch Card Simulator -->
+      <section class="px-page-margin">
+        <div class="rounded-xl bg-surface-container p-gutter-lg border border-outline-variant shadow-sm flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Bowl 10, 11th Free</h2>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Tap stamps to preview your punch card</p>
+            </div>
+            <span id="punchCount" class="font-mono text-mono-md text-primary tabular-nums" data-design-text-token="mono-md">3 / 10</span>
+          </div>
+          <div id="punchGrid" class="grid grid-cols-5 gap-gutter-sm">
+            <!-- Populated by JS -->
+          </div>
+          <p id="punchStatus" class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">7 more games until your free game!</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-inverse-surface text-inverse-on-surface px-page-margin py-gutter-xl flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between">
+        <span class="font-headline text-headline-md" dir="ltr">GO.Land</span>
+        <a href="https://waze.com/ul?q=Delek%20Mall%20Katzrin" target="_blank" rel="noopener" class="px-3.5 py-2 rounded-full bg-primary text-on-primary font-label text-label-sm">Open in Waze</a>
+      </div>
+      <span class="font-body text-body-md">Delek Mall, Katzrin · +972-58-497-6543</span>
+    </footer>
+
+    <!-- Floating WhatsApp -->
+    <a href="https://wa.me/972584976543" target="_blank" rel="noopener" aria-label="Chat with GO.Land on WhatsApp" class="fixed bottom-5 right-5 z-40 inline-flex items-center justify-center w-14 h-14 rounded-full bg-secondary text-on-secondary shadow-xl hover:scale-110 active:scale-95 transition-transform duration-state-change">
+      <span class="animate-pulse-ring absolute inset-0 rounded-full bg-secondary"></span>
+      <span class="material-symbols-outlined text-headline-md relative" aria-hidden="true">chat</span>
+    </a>
+  </div>
+
+  <script>
+    (function () {
+      const drawer = document.getElementById('mobileDrawer');
+      document.getElementById('menuOpenBtn')?.addEventListener('click', () => { drawer.hidden = false; });
+      document.getElementById('menuCloseBtn')?.addEventListener('click', () => { drawer.hidden = true; });
+      document.getElementById('drawerBackdrop')?.addEventListener('click', () => { drawer.hidden = true; });
+      document.getElementById('langToggle')?.addEventListener('click', () => {
+        const html = document.documentElement;
+        html.setAttribute('dir', html.getAttribute('dir') === 'rtl' ? 'ltr' : 'rtl');
+      });
+
+      // Interactive Punch Card
+      const grid = document.getElementById('punchGrid');
+      const countEl = document.getElementById('punchCount');
+      const statusEl = document.getElementById('punchStatus');
+      let stamps = 3;
+      function renderPunches() {
+        grid.innerHTML = '';
+        for (let i = 1; i <= 10; i++) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          const active = i <= stamps;
+          btn.className = 'h-11 rounded-full border font-mono text-mono-md flex items-center justify-center transition-transform duration-state-change active:scale-90 ' +
+            (active ? 'bg-primary text-on-primary border-primary' : 'bg-surface-container-lowest text-on-surface-variant border-outline-variant');
+          btn.textContent = active ? '★' : String(i);
+          btn.addEventListener('click', () => {
+            stamps = i === stamps ? i - 1 : i;
+            renderPunches();
+          });
+          grid.appendChild(btn);
+        }
+        countEl.textContent = stamps + ' / 10';
+        statusEl.textContent = stamps === 10 ? '11th game unlocked — FREE!' : (10 - stamps) + ' more games until your free game!';
+      }
+      renderPunches();
+    })();
+  </script>
+</body>
+</html>

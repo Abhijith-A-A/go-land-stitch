@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GO.Land — Where Golanis Get Together</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    /* Kinetic lodge animations (transform & opacity only) */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-5px) rotate(1.5deg); }
+    }
+    @keyframes kenBurnsWarm {
+      0%, 100% { transform: scale(1) translateY(0px); }
+      50% { transform: scale(1.06) translateY(-4px); }
+    }
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    @keyframes marqueeScrollRtl {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(50%); }
+    }
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); opacity: 0.7; }
+      70% { transform: scale(1.28); opacity: 0; }
+      100% { transform: scale(1.28); opacity: 0; }
+    }
+    @keyframes revealUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0px); }
+    }
+    @keyframes pinRock {
+      0%, 100% { transform: rotate(-4deg); }
+      50% { transform: rotate(4deg); }
+    }
+
+    .animate-float-slow { animation: floatSlow 4.2s ease-in-out infinite; }
+    .animate-ken-burns { animation: kenBurnsWarm 14s ease-in-out infinite; }
+    .animate-marquee { animation: marqueeScroll 22s linear infinite; }
+    [dir="rtl"] .animate-marquee { animation: marqueeScrollRtl 22s linear infinite; }
+    .animate-pulse-ring { animation: pulseRing 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+    .animate-pin-rock { animation: pinRock 2.8s ease-in-out infinite; }
+
+    .reveal-section {
+      opacity: 1;
+      transform: translateY(0px);
+      transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal-section.is-visible {
+      opacity: 1;
+      transform: translateY(0px);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .animate-float-slow,
+      .animate-ken-burns,
+      .animate-marquee,
+      .animate-pulse-ring,
+      .animate-pin-rock {
+        animation: none !important;
+      }
+      .reveal-section {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-gold-container selection:text-on-gold-container">
+  <div class="min-h-screen w-full max-w-md mx-auto bg-surface relative overflow-x-hidden flex flex-col">
+
+    <!-- Sticky Lodge Header -->
+    <header class="sticky top-0 z-40 bg-surface-container-low border-b border-outline-variant px-page-margin py-3 flex items-center justify-between gap-gutter-sm shadow-sm">
+      <a href="#top" class="flex items-center gap-gutter-sm group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-md">
+        <!-- Animated Lodge Pin & Olive Crest SVG -->
+        <svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true" class="shrink-0">
+          <circle cx="18" cy="18" r="17" class="fill-primary" />
+          <path d="M18 7C16.2 7 15 9.2 15 11.5C15 13 15.8 14 15.8 15C15.8 16.5 14 18.5 14 22.5C14 25.5 15.6 28 18 28C20.4 28 22 25.5 22 22.5C22 18.5 20.2 16.5 20.2 15C20.2 14 21 13 21 11.5C21 9.2 19.8 7 18 7Z" class="fill-gold-container animate-pin-rock" style="transform-box: fill-box; transform-origin: center;" />
+          <rect x="15.2" y="13.5" width="5.6" height="1.6" rx="0.8" class="fill-primary" />
+        </svg>
+        <div class="flex flex-col">
+          <span class="font-headline text-headline-md text-on-surface leading-none tracking-tight" dir="ltr" data-design-text-token="headline-md">GO.Land</span>
+          <span class="font-label text-label-sm text-primary" data-i18n="headerLoc" data-design-text-token="label-sm">Katzrin · Golan Heights</span>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-gutter-sm">
+        <!-- Bilingual Switcher (EN / עברית) -->
+        <button
+          id="langToggle"
+          type="button"
+          class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-surface-container-high border border-outline-variant text-on-surface hover:bg-gold-container hover:text-on-gold-container active:scale-95 transition-transform transition-colors duration-state-change ease-state-change"
+          aria-label="Switch language between English and Hebrew"
+        >
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">translate</span>
+          <span id="langLabel" class="font-label text-label-sm" data-design-text-token="label-sm">עב / EN</span>
+        </button>
+
+        <!-- COMPONENT: button-icon (Menu Drawer Trigger) -->
+        <button
+          id="menuOpenBtn"
+          data-component-id="button-icon"
+          data-component-type="button"
+          data-component-variant="icon"
+          type="button"
+          aria-label="Open navigation menu"
+          class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-container-high text-on-surface hover:bg-primary hover:text-on-primary hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-transform transition-colors duration-state-change ease-state-change"
+        >
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Slide-out Mobile Navigation Drawer -->
+    <div id="mobileDrawer" hidden class="fixed inset-0 z-50 flex justify-end">
+      <div id="drawerBackdrop" class="fixed inset-0 bg-basalt-deep/60 transition-opacity duration-surface-enter"></div>
+      <nav aria-label="Main navigation" class="relative z-10 w-80 max-w-full bg-surface-container-low min-h-screen p-gutter-lg flex flex-col gap-gutter-md shadow-xl border-l border-outline-variant overflow-y-auto">
+        <div class="flex items-center justify-between pb-gutter-sm border-b border-outline-variant">
+          <span class="font-headline text-headline-md text-on-surface" dir="ltr" data-design-text-token="headline-md">GO.Land</span>
+          <button
+            id="menuCloseBtn"
+            data-component-id="button-icon"
+            data-component-type="button"
+            data-component-variant="icon"
+            type="button"
+            aria-label="Close navigation menu"
+            class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-container-high text-on-surface hover:bg-primary hover:text-on-primary active:scale-95 transition-transform transition-colors duration-state-change"
+          >
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <ul class="flex flex-col gap-gutter-xs">
+          <li><a href="#top" class="drawer-link flex items-center justify-between px-3 py-2.5 rounded-DEFAULT bg-gold-container/50 text-on-gold-container font-label text-label-lg"><span>Home</span><span class="material-symbols-outlined text-title-md" aria-hidden="true">home</span></a></li>
+          <li><a href="#pillars" class="drawer-link flex items-center justify-between px-3 py-2.5 rounded-DEFAULT hover:bg-surface-container-high text-on-surface font-label text-label-lg transition-colors duration-state-change"><span>Bowling</span><span class="material-symbols-outlined text-title-md" aria-hidden="true">sports_baseball</span></a></li>
+          <li><a href="#pillars" class="drawer-link flex items-center justify-between px-3 py-2.5 rounded-DEFAULT hover:bg-surface-container-high text-on-surface font-label text-label-lg transition-colors duration-state-change"><span>VR Arena</span><span class="material-symbols-outlined text-title-md" aria-hidden="true">view_in_ar</span></a></li>
+          <li><a href="#pillars" class="drawer-link flex items-center justify-between px-3 py-2.5 rounded-DEFAULT hover:bg-surface-container-high text-on-surface font-label text-label-lg transition-colors duration-state-change"><span>Laser Tag</span><span class="material-symbols-outlined text-title-md" aria-hidden="true">bolt</span></a></li>
+          <li><a href="#parties" class="drawer-link flex items-center justify-between px-3 py-2.5 rounded-DEFAULT hover:bg-surface-container-high text-on-surface font-label text-label-lg transition-colors duration-state-change"><span>Parties</span><span class="material-symbols-outlined text-title-md" aria-hidden="true">cake</span></a></li>
+          <li><a href="#parties" class="drawer-link flex items-center justify-between px-3 py-2.5 rounded-DEFAULT hover:bg-surface-container-high text-on-surface font-label text-label-lg transition-colors duration-state-change"><span>Groups &amp; Events</span><span class="material-symbols-outlined text-title-md" aria-hidden="true">groups</span></a></li>
+          <li><a href="#pillars" class="drawer-link flex items-center justify-between px-3 py-2.5 rounded-DEFAULT hover:bg-surface-container-high text-on-surface font-label text-label-lg transition-colors duration-state-change"><span>Food &amp; Bar</span><span class="material-symbols-outlined text-title-md" aria-hidden="true">lunch_dining</span></a></li>
+          <li><a href="#prices" class="drawer-link flex items-center justify-between px-3 py-2.5 rounded-DEFAULT hover:bg-surface-container-high text-on-surface font-label text-label-lg transition-colors duration-state-change"><span>Prices &amp; Hours</span><span class="material-symbols-outlined text-title-md" aria-hidden="true">schedule</span></a></li>
+          <li><a href="#opening-list" class="drawer-link flex items-center justify-between px-3 py-2.5 rounded-DEFAULT hover:bg-surface-container-high text-on-surface font-label text-label-lg transition-colors duration-state-change"><span>Contact</span><span class="material-symbols-outlined text-title-md" aria-hidden="true">call</span></a></li>
+        </ul>
+
+        <div class="mt-auto pt-gutter-md border-t border-outline-variant flex flex-col gap-gutter-sm">
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Delek Mall, Katzrin</p>
+          <a href="tel:+972584976543" class="inline-flex items-center gap-gutter-sm text-primary font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">phone</span>
+            <span dir="ltr" class="tabular-nums">+972-58-497-6543</span>
+          </a>
+        </div>
+      </nav>
+    </div>
+
+    <main id="top" class="flex-1 flex flex-col gap-gutter-xl pb-24">
+
+      <!-- 1. Hero Section: Warm Mountain Lodge -->
+      <section class="px-page-margin pt-gutter-md flex flex-col gap-gutter-md">
+        <!-- Opening Summer 2028 Live Pill -->
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-gold-container text-on-gold-container border border-outline-variant">
+            <span class="relative flex h-2.5 w-2.5">
+              <span class="animate-pulse-ring absolute inline-flex h-full w-full rounded-full bg-primary"></span>
+              <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-primary"></span>
+            </span>
+            <span class="font-label text-label-sm" data-i18n="openingBadge" data-design-text-token="label-sm">Opening Summer 2028 · Katzrin</span>
+          </div>
+
+          <!-- Gently breathing Olive-Leaf Sprig Ornament -->
+          <svg width="42" height="22" viewBox="0 0 42 22" fill="none" aria-hidden="true" class="animate-float-slow shrink-0">
+            <path d="M4 17C14 14 25 10 38 5" stroke="#52643B" stroke-width="1.8" stroke-linecap="round"/>
+            <ellipse cx="13" cy="10" rx="4.5" ry="2.2" transform="rotate(-25 13 10)" class="fill-secondary" style="transform-box: fill-box; transform-origin: center;" />
+            <ellipse cx="23" cy="15" rx="4.5" ry="2.2" transform="rotate(18 23 15)" class="fill-secondary" style="transform-box: fill-box; transform-origin: center;" />
+            <ellipse cx="31" cy="6" rx="4" ry="2" transform="rotate(-20 31 6)" class="fill-secondary" style="transform-box: fill-box; transform-origin: center;" />
+          </svg>
+        </div>
+
+        <!-- Vignetted Lodge Hero Photo Frame -->
+        <div class="relative rounded-xl overflow-hidden shadow-lg border-2 border-outline-variant bg-basalt-deep">
+          <img
+            src="../../images/hero_lodge_evening.jpg"
+            alt="Warm mountain lodge interior at GO.Land in the Golan Heights with timber beams and bowling lanes"
+            class="w-full h-56 object-cover animate-ken-burns"
+          >
+          <!-- Warm golden-basalt vignette scrim -->
+          <div class="absolute inset-0 bg-gradient-to-t from-basalt-deep/90 via-basalt-deep/30 to-transparent"></div>
+          <div class="absolute bottom-3 left-3 right-3 flex items-end justify-between gap-gutter-sm">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-basalt-deep/85 text-inverse-on-surface border border-gold-warm/40 font-label text-label-sm" data-design-text-token="label-sm">
+              <span class="material-symbols-outlined text-gold-warm text-body-md" aria-hidden="true">fireplace</span>
+              <span data-i18n="heroBadge">Placeholder · Real venue photos coming soon</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Headline & Story Copy -->
+        <div class="flex flex-col gap-gutter-sm">
+          <h1 class="font-headline text-display-lg-mobile text-on-surface text-balance" data-design-text-token="display-lg-mobile">
+            <span dir="ltr">GO.Land.</span> <span data-i18n="tagline" class="text-primary">Where Golanis Get Together</span>
+          </h1>
+          <p class="font-body text-body-lg text-on-surface text-pretty" data-i18n="heroLead" data-design-text-token="body-lg">
+            The Golan finally has a place to gather. Ten bowling lanes, a multiplayer VR arena, a laser tag arena and a Glatt kosher meat kitchen and bar, all under one roof in Katzrin.
+          </p>
+          <p class="font-body text-body-md text-on-surface-variant text-pretty" data-i18n="heroSub" data-design-text-token="body-md">
+            Bring the kids on a weekday afternoon. Meet your friends on a Saturday night. Celebrate a birthday or a bar mitzvah without driving to Tiberias. Bring your team, your class or your unit. Whoever you're with, there's something here for everyone of them.
+          </p>
+        </div>
+
+        <!-- Primary Calls to Action -->
+        <div class="grid grid-cols-2 gap-gutter-sm pt-gutter-xs">
+          <!-- COMPONENT: button-primary -->
+          <a
+            href="#parties"
+            data-component-id="button-primary"
+            data-component-type="button"
+            data-component-variant="primary"
+            class="col-span-2 inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3.5 rounded-full bg-primary text-on-primary shadow-md hover:bg-primary-container hover:-translate-y-0.5 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-warm transition-transform transition-colors duration-state-change ease-state-change"
+          >
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">celebration</span>
+            <span class="font-label text-label-lg" data-i18n="ctaBookParty" data-design-text-token="label-lg">Book a Party</span>
+          </a>
+
+          <!-- COMPONENT: button-secondary -->
+          <a
+            href="#opening-list"
+            data-component-id="button-secondary"
+            data-component-type="button"
+            data-component-variant="secondary"
+            class="inline-flex items-center justify-center gap-1.5 px-gutter-md py-3 rounded-full bg-secondary-container text-on-secondary-container border border-outline-variant hover:bg-secondary hover:text-on-secondary hover:-translate-y-0.5 active:scale-95 transition-transform transition-colors duration-state-change ease-state-change"
+          >
+            <span class="font-label text-label-lg" data-i18n="ctaPlanEvent" data-design-text-token="label-lg">Plan an Event</span>
+          </a>
+
+          <a
+            href="#prices"
+            data-component-id="button-secondary"
+            data-component-type="button"
+            data-component-variant="secondary"
+            class="inline-flex items-center justify-center gap-1.5 px-gutter-md py-3 rounded-full bg-surface-container-high text-on-surface border border-outline-variant hover:bg-gold-container hover:text-on-gold-container hover:-translate-y-0.5 active:scale-95 transition-transform transition-colors duration-state-change ease-state-change"
+          >
+            <span class="font-label text-label-lg" data-i18n="ctaPrices" data-design-text-token="label-lg">See Prices &amp; Hours</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Live Moving Lodge Marquee Strip -->
+      <div class="w-full overflow-hidden bg-inverse-surface text-inverse-on-surface py-2.5 border-y border-outline-variant">
+        <div class="flex w-max animate-marquee gap-gutter-lg items-center whitespace-nowrap">
+          <span class="font-label text-label-sm flex items-center gap-2"><span class="material-symbols-outlined text-gold-warm text-body-md" aria-hidden="true">sports_baseball</span> 10 Bowling Lanes (Shoes Included)</span>
+          <span class="text-gold-warm">•</span>
+          <span class="font-label text-label-sm flex items-center gap-2"><span class="material-symbols-outlined text-vr-cyan-glow text-body-md" aria-hidden="true">view_in_ar</span> 6-Player VR Arena</span>
+          <span class="text-gold-warm">•</span>
+          <span class="font-label text-label-sm flex items-center gap-2"><span class="material-symbols-outlined text-laser-violet-glow text-body-md" aria-hidden="true">bolt</span> 2-Level Laser Tag</span>
+          <span class="text-gold-warm">•</span>
+          <span class="font-label text-label-sm flex items-center gap-2"><span class="material-symbols-outlined text-gold-warm text-body-md" aria-hidden="true">restaurant</span> Glatt Kosher Meat Kitchen &amp; Bar</span>
+          <span class="text-gold-warm">•</span>
+          <!-- Duplicate for seamless loop -->
+          <span class="font-label text-label-sm flex items-center gap-2"><span class="material-symbols-outlined text-gold-warm text-body-md" aria-hidden="true">sports_baseball</span> 10 Bowling Lanes (Shoes Included)</span>
+          <span class="text-gold-warm">•</span>
+          <span class="font-label text-label-sm flex items-center gap-2"><span class="material-symbols-outlined text-vr-cyan-glow text-body-md" aria-hidden="true">view_in_ar</span> 6-Player VR Arena</span>
+          <span class="text-gold-warm">•</span>
+          <span class="font-label text-label-sm flex items-center gap-2"><span class="material-symbols-outlined text-laser-violet-glow text-body-md" aria-hidden="true">bolt</span> 2-Level Laser Tag</span>
+          <span class="text-gold-warm">•</span>
+          <span class="font-label text-label-sm flex items-center gap-2"><span class="material-symbols-outlined text-gold-warm text-body-md" aria-hidden="true">restaurant</span> Glatt Kosher Meat Kitchen &amp; Bar</span>
+          <span class="text-gold-warm">•</span>
+        </div>
+      </div>
+
+      <!-- Brushstroke Section Divider SVG -->
+      <div class="px-page-margin" aria-hidden="true">
+        <svg viewBox="0 0 360 12" class="w-full h-3 text-outline-variant" fill="none">
+          <path d="M2 6C65 2 135 10 210 5C275 1 325 8 358 5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <!-- 2. Four Activity Pillars (Interactive Filter + Animated Cards) -->
+      <section id="pillars" class="reveal-section px-page-margin flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 class="font-headline text-headline-lg-mobile text-on-surface" data-i18n="pillarsTitle" data-design-text-token="headline-lg-mobile">Four ways to play</h2>
+          <p class="font-body text-body-md text-on-surface-variant text-pretty" data-i18n="pillarsIntro" data-design-text-token="body-md">
+            Pick a lane. All of them are inside the same warm building, with the same great food.
+          </p>
+        </div>
+
+        <!-- Interactive Pillar Quick-Filter Tabs -->
+        <div role="tablist" aria-label="Filter activities" class="flex items-center gap-gutter-xs overflow-x-auto pb-1">
+          <button type="button" role="tab" aria-selected="true" data-filter="all" class="pillar-tab shrink-0 px-3.5 py-2 rounded-full bg-primary text-on-primary font-label text-label-sm transition-transform transition-colors duration-state-change active:scale-95">All 4</button>
+          <button type="button" role="tab" aria-selected="false" data-filter="bowling" class="pillar-tab shrink-0 px-3.5 py-2 rounded-full bg-surface-container-high text-on-surface font-label text-label-sm hover:bg-gold-container transition-transform transition-colors duration-state-change active:scale-95">Bowling</button>
+          <button type="button" role="tab" aria-selected="false" data-filter="vr" class="pillar-tab shrink-0 px-3.5 py-2 rounded-full bg-surface-container-high text-on-surface font-label text-label-sm hover:bg-vr-cyan-container transition-transform transition-colors duration-state-change active:scale-95">VR Arena</button>
+          <button type="button" role="tab" aria-selected="false" data-filter="laser" class="pillar-tab shrink-0 px-3.5 py-2 rounded-full bg-surface-container-high text-on-surface font-label text-label-sm hover:bg-laser-violet-container transition-transform transition-colors duration-state-change active:scale-95">Laser Tag</button>
+          <button type="button" role="tab" aria-selected="false" data-filter="food" class="pillar-tab shrink-0 px-3.5 py-2 rounded-full bg-surface-container-high text-on-surface font-label text-label-sm hover:bg-secondary-container transition-transform transition-colors duration-state-change active:scale-95">Food &amp; Bar</button>
+        </div>
+
+        <!-- Pillar Cards Grid -->
+        <div class="grid grid-cols-1 gap-gutter-md">
+
+          <!-- Pillar 1: Bowling -->
+          <article
+            data-pillar="bowling"
+            data-component-id="card-interactive"
+            data-component-type="card"
+            data-component-variant="interactive"
+            class="pillar-card group rounded-lg bg-surface-container-low text-on-surface p-gutter-md border border-outline-variant shadow-sm hover:shadow-lg hover:-translate-y-1 transition-transform transition-shadow duration-state-change ease-state-change flex flex-col gap-gutter-sm"
+          >
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <div>
+                <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">10 Bowling Lanes</h3>
+                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Every age · Shoes &amp; scoring included</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-gold-container text-on-gold-container font-mono text-mono-md tabular-nums" data-design-text-token="mono-md">₪35–40</span>
+            </header>
+            <div class="w-full h-40 rounded-md overflow-hidden bg-surface-container-high relative">
+              <img src="../../images/pillar_bowling.jpg" alt="Modern bowling lanes inside GO.Land timber lodge" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter ease-surface-enter">
+            </div>
+            <p class="font-body text-body-md text-on-surface" data-design-text-token="body-md">
+              Comfortable lane seating, balls for every skill level, and food and drinks delivered straight to your lane.
+            </p>
+          </article>
+
+          <!-- Pillar 2: VR Arena (Cyan glow framed inside warm lodge) -->
+          <article
+            data-pillar="vr"
+            data-component-id="card-interactive"
+            data-component-type="card"
+            data-component-variant="interactive"
+            class="pillar-card group rounded-lg bg-surface-container-low text-on-surface p-gutter-md border-2 border-vr-cyan/40 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-transform transition-shadow duration-state-change ease-state-change flex flex-col gap-gutter-sm"
+          >
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <div>
+                <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">6-Player VR Arena</h3>
+                <p class="font-body text-body-md text-vr-cyan" data-design-text-token="body-md">15-minute missions · Ages 8–99</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-vr-cyan-container text-on-vr-cyan-container font-mono text-mono-md tabular-nums" data-design-text-token="mono-md">₪45</span>
+            </header>
+            <div class="w-full h-40 rounded-md overflow-hidden bg-basalt-deep relative ring-2 ring-vr-cyan-glow/50">
+              <img src="../../images/pillar_vr.jpg" alt="Friends playing cooperative virtual reality games at GO.Land" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter ease-surface-enter">
+            </div>
+            <p class="font-body text-body-md text-on-surface" data-design-text-token="body-md">
+              A shared virtual-reality game you play with your friends. Cooperative missions, head-to-head battles and team adventures.
+            </p>
+          </article>
+
+          <!-- Pillar 3: Laser Tag (Violet glow framed inside warm lodge) -->
+          <article
+            data-pillar="laser"
+            data-component-id="card-interactive"
+            data-component-type="card"
+            data-component-variant="interactive"
+            class="pillar-card group rounded-lg bg-surface-container-low text-on-surface p-gutter-md border-2 border-laser-violet/40 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-transform transition-shadow duration-state-change ease-state-change flex flex-col gap-gutter-sm"
+          >
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <div>
+                <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Themed Laser Tag</h3>
+                <p class="font-body text-body-md text-laser-violet" data-design-text-token="body-md">2 levels · 17+ game modes · Up to 24 players</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-laser-violet-container text-on-laser-violet-container font-mono text-mono-md tabular-nums" data-design-text-token="mono-md">₪45</span>
+            </header>
+            <div class="w-full h-40 rounded-md overflow-hidden bg-basalt-deep relative ring-2 ring-laser-violet-glow/50">
+              <img src="../../images/pillar_lasertag.jpg" alt="Two-level themed laser tag arena at GO.Land" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter ease-surface-enter">
+            </div>
+            <p class="font-body text-body-md text-on-surface" data-design-text-token="body-md">
+              Professional vests, phasers, real cover and electronic scoring. No more driving an hour to play.
+            </p>
+          </article>
+
+          <!-- Pillar 4: Glatt Kosher Kitchen & Bar -->
+          <article
+            data-pillar="food"
+            data-component-id="card-interactive"
+            data-component-type="card"
+            data-component-variant="interactive"
+            class="pillar-card group rounded-lg bg-surface-container-low text-on-surface p-gutter-md border border-outline-variant shadow-sm hover:shadow-lg hover:-translate-y-1 transition-transform transition-shadow duration-state-change ease-state-change flex flex-col gap-gutter-sm"
+          >
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <div>
+                <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Glatt Kosher Kitchen &amp; Bar</h3>
+                <p class="font-body text-body-md text-secondary" data-design-text-token="body-md">Moatza Datit Golan · Lane delivery</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">Glatt</span>
+            </header>
+            <div class="w-full h-40 rounded-md overflow-hidden bg-surface-container-high relative">
+              <img src="../../images/pillar_kitchen.jpg" alt="Glatt kosher burgers, fries, and drinks at GO.Land" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter ease-surface-enter">
+            </div>
+            <p class="font-body text-body-md text-on-surface" data-design-text-token="body-md">
+              200g hamburgers, schnitzelonim, hotdogs, fries, smoothies, plus beer and wine at the bar for adults.
+            </p>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- 3. Parties on the Home Page (Interactive Add-On Preview) -->
+      <section id="parties" class="reveal-section px-page-margin flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 class="font-headline text-headline-lg-mobile text-on-surface" data-design-text-token="headline-lg-mobile">The party they'll talk about all year</h2>
+          <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+            We handle the bowling, the games, the food, the drinks and the decorations. You bring the birthday cake, show up, and celebrate.
+          </p>
+        </div>
+
+        <!-- Interactive Laser Tag Add-on Toggle -->
+        <label class="flex items-center justify-between gap-gutter-sm p-3.5 rounded-lg bg-surface-container border border-outline-variant cursor-pointer hover:bg-surface-container-high transition-colors duration-state-change">
+          <span class="flex items-center gap-2 font-label text-label-lg text-on-surface" data-design-text-token="label-lg">
+            <span class="material-symbols-outlined text-laser-violet" aria-hidden="true">bolt</span>
+            Preview with Laser Tag add-on
+          </span>
+          <input id="laserAddonToggle" type="checkbox" class="w-5 h-5 rounded text-primary focus:ring-primary border-outline">
+        </label>
+
+        <div class="grid grid-cols-1 gap-gutter-md">
+          <!-- COMPONENT: card-action (Birthday Party) -->
+          <article
+            data-component-id="card-action"
+            data-component-type="card"
+            data-component-variant="action"
+            class="rounded-lg bg-surface-container-low text-on-surface p-gutter-md shadow-sm border border-outline-variant flex flex-col gap-gutter-sm"
+          >
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <div>
+                <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Birthday Party</h3>
+                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">2 hours, up to 20 children</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-gold-container text-on-gold-container font-label text-label-sm" data-design-text-token="label-sm">Most Popular</span>
+            </header>
+            <p class="font-body text-body-md text-on-surface" data-design-text-token="body-md">
+              Includes 1 hour of bowling, one VR game per child, a hotdog and fries for each child, drinks and decorations.
+            </p>
+            <footer class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+              <div class="flex flex-col">
+                <span id="birthdayPrice" class="font-mono text-mono-md text-primary tabular-nums" data-design-text-token="mono-md">₪2,000</span>
+                <span id="birthdaySub" class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Opening price (+₪700 Laser Tag)</span>
+              </div>
+              <a href="#opening-list" class="px-gutter-md py-2.5 rounded-full bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container active:scale-95 transition-transform transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Check a Date</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- COMPONENT: card-action (Bar Mitzvah Party) -->
+          <article
+            data-component-id="card-action"
+            data-component-type="card"
+            data-component-variant="action"
+            class="rounded-lg bg-surface-container-low text-on-surface p-gutter-md shadow-sm border border-outline-variant flex flex-col gap-gutter-sm"
+          >
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <div>
+                <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Bar Mitzvah Party</h3>
+                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">5 hours, up to 50 children</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">Full Celebration</span>
+            </header>
+            <p class="font-body text-body-md text-on-surface" data-design-text-token="body-md">
+              Includes 2 hours of bowling, one VR game per child, a hamburger and fries for each child, drinks and decorations.
+            </p>
+            <footer class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+              <div class="flex flex-col">
+                <span id="barMitzvahPrice" class="font-mono text-mono-md text-primary tabular-nums" data-design-text-token="mono-md">₪6,000</span>
+                <span id="barMitzvahSub" class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Opening price (+₪1,750 Laser Tag)</span>
+              </div>
+              <a href="#opening-list" class="px-gutter-md py-2.5 rounded-full bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container active:scale-95 transition-transform transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Check a Date</span>
+              </a>
+            </footer>
+          </article>
+        </div>
+      </section>
+
+      <!-- 4. No Surprises at the Door (Price Table from Component Kit) -->
+      <section id="prices" class="reveal-section px-page-margin flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 class="font-headline text-headline-lg-mobile text-on-surface" data-design-text-token="headline-lg-mobile">No surprises at the door</h2>
+          <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+            Everything you can book on the day, with shoes, scoring and service included.
+          </p>
+        </div>
+
+        <!-- COMPONENT: table-standard -->
+        <div
+          data-component-id="table-standard"
+          data-component-type="table"
+          data-component-variant="standard"
+          class="w-full overflow-x-auto rounded-lg bg-surface-container-low border border-outline-variant shadow-sm"
+        >
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-surface-container-high border-b border-outline-variant">
+              <tr>
+                <th scope="col" class="px-gutter-md py-3 font-label text-label-lg text-on-surface">
+                  <span data-design-text-token="label-lg">Activity</span>
+                </th>
+                <th scope="col" class="px-gutter-md py-3 font-label text-label-lg text-on-surface text-right">
+                  <span data-design-text-token="label-lg">Price / details</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-outline-variant">
+              <tr class="hover:bg-surface-container transition-colors duration-state-change">
+                <td class="px-gutter-md py-3">
+                  <span class="font-body text-body-md text-on-surface block" data-design-text-token="body-md">Bowling, per game per person</span>
+                  <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Shoes included</span>
+                </td>
+                <td class="px-gutter-md py-3 text-right align-top">
+                  <span class="font-mono text-mono-md text-primary tabular-nums" data-design-text-token="mono-md">₪40 / ₪35</span>
+                  <span class="block font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">peak / off-peak</span>
+                </td>
+              </tr>
+              <tr class="hover:bg-surface-container transition-colors duration-state-change">
+                <td class="px-gutter-md py-3">
+                  <span class="font-body text-body-md text-on-surface block" data-design-text-token="body-md">VR Arena, one 15-min game</span>
+                  <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Up to 6 players</span>
+                </td>
+                <td class="px-gutter-md py-3 text-right align-top">
+                  <span class="font-mono text-mono-md text-primary tabular-nums" data-design-text-token="mono-md">₪45</span>
+                  <span class="block font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">per person</span>
+                </td>
+              </tr>
+              <tr class="hover:bg-surface-container transition-colors duration-state-change">
+                <td class="px-gutter-md py-3">
+                  <span class="font-body text-body-md text-on-surface block" data-design-text-token="body-md">Laser Tag, one 30-min game</span>
+                  <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Up to 24 players</span>
+                </td>
+                <td class="px-gutter-md py-3 text-right align-top">
+                  <span class="font-mono text-mono-md text-primary tabular-nums" data-design-text-token="mono-md">₪45</span>
+                  <span class="block font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">per person</span>
+                </td>
+              </tr>
+              <tr class="hover:bg-surface-container transition-colors duration-state-change">
+                <td class="px-gutter-md py-3">
+                  <span class="font-body text-body-md text-on-surface block" data-design-text-token="body-md">Laser Tag, 3 games</span>
+                </td>
+                <td class="px-gutter-md py-3 text-right align-top">
+                  <span class="font-mono text-mono-md text-primary tabular-nums" data-design-text-token="mono-md">₪110</span>
+                  <span class="block font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">per person</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 5. Opening Summer, 2028 — Join Our List & Birthday Club -->
+      <section id="opening-list" class="reveal-section px-page-margin">
+        <div class="rounded-xl bg-surface-container p-gutter-lg border border-outline-variant shadow-md flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="inline-flex self-start items-center gap-1.5 px-3 py-1 rounded-full bg-gold-container text-on-gold-container border border-outline-variant font-label text-label-sm" data-design-text-token="label-sm">
+              Opening Summer, 2028
+            </span>
+            <h2 class="font-headline text-headline-lg-mobile text-on-surface" data-design-text-token="headline-lg-mobile">Join our list for opening news and offers</h2>
+          </div>
+
+          <form id="openingForm" class="flex flex-col gap-gutter-md">
+            <!-- COMPONENT: input-field-text -->
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs w-full">
+              <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Name</span>
+              <input
+                type="text"
+                required
+                placeholder="Your name"
+                class="w-full rounded-DEFAULT bg-surface-container-lowest border border-outline text-on-surface placeholder:text-on-surface-variant px-gutter-md py-3 font-body text-body-md focus:border-primary focus:ring-2 focus:ring-primary/30 transition-colors duration-state-change"
+              >
+            </label>
+
+            <!-- COMPONENT: input-field-icon (Email) -->
+            <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs w-full">
+              <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Email</span>
+              <div class="relative flex items-center">
+                <span aria-hidden="true" class="material-symbols-outlined absolute left-3 text-on-surface-variant text-title-md pointer-events-none">mail</span>
+                <input
+                  type="email"
+                  required
+                  placeholder="you@example.com"
+                  inputmode="email"
+                  class="w-full rounded-DEFAULT bg-surface-container-lowest border border-outline text-on-surface placeholder:text-on-surface-variant pl-10 pr-gutter-md py-3 font-body text-body-md focus:border-primary focus:ring-2 focus:ring-primary/30 transition-colors duration-state-change"
+                >
+              </div>
+            </label>
+
+            <!-- COMPONENT: input-field-icon (Phone) -->
+            <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs w-full">
+              <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Phone</span>
+              <div class="relative flex items-center">
+                <span aria-hidden="true" class="material-symbols-outlined absolute left-3 text-on-surface-variant text-title-md pointer-events-none">call</span>
+                <input
+                  type="tel"
+                  required
+                  placeholder="058-000-0000"
+                  inputmode="tel"
+                  class="w-full rounded-DEFAULT bg-surface-container-lowest border border-outline text-on-surface placeholder:text-on-surface-variant pl-10 pr-gutter-md py-3 font-body text-body-md focus:border-primary focus:ring-2 focus:ring-primary/30 transition-colors duration-state-change"
+                >
+              </div>
+            </label>
+
+            <!-- Optional Birthday Club Checkbox -->
+            <label class="flex items-start gap-gutter-sm p-3 rounded-DEFAULT bg-surface-container-low border border-outline-variant cursor-pointer">
+              <input id="birthdayClubCheck" type="checkbox" class="mt-0.5 w-5 h-5 rounded text-primary focus:ring-primary border-outline">
+              <span class="flex flex-col">
+                <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Join the Birthday Club</span>
+                <span class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Get a birthday-month greeting, an offer, and early access to busy party dates.</span>
+              </span>
+            </label>
+
+            <div id="birthdayMonthWrap" hidden class="flex flex-col gap-gutter-xs">
+              <label for="birthdayMonth" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Child's birthday month</label>
+              <select id="birthdayMonth" class="w-full rounded-DEFAULT bg-surface-container-lowest border border-outline text-on-surface px-gutter-md py-3 font-body text-body-md focus:border-primary focus:ring-2 focus:ring-primary/30">
+                <option value="">Select month</option>
+                <option>January</option><option>February</option><option>March</option>
+                <option>April</option><option>May</option><option>June</option>
+                <option>July</option><option>August</option><option>September</option>
+                <option>October</option><option>November</option><option>December</option>
+              </select>
+            </div>
+
+            <!-- COMPONENT: button-primary -->
+            <button
+              data-component-id="button-primary"
+              data-component-type="button"
+              data-component-variant="primary"
+              type="submit"
+              class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3.5 rounded-full bg-primary text-on-primary shadow-md hover:bg-primary-container hover:-translate-y-0.5 active:scale-95 transition-transform transition-colors duration-state-change ease-state-change"
+            >
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Join the Opening List</span>
+            </button>
+
+            <div id="formSuccess" hidden role="status" class="p-3.5 rounded-DEFAULT bg-secondary-container text-on-secondary-container font-body text-body-md flex items-center gap-2">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+              <span>Welcome to the lodge! We'll send opening updates to your inbox.</span>
+            </div>
+          </form>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Lodge Footer -->
+    <footer class="bg-inverse-surface text-inverse-on-surface px-page-margin py-gutter-xl flex flex-col gap-gutter-lg">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <div class="flex flex-col">
+          <span class="font-headline text-headline-md" dir="ltr" data-design-text-token="headline-md">GO.Land</span>
+          <span class="font-body text-body-md text-inverse-primary" data-design-text-token="body-md">Where Golanis Get Together</span>
+        </div>
+        <a
+          href="https://waze.com/ul?q=Delek%20Mall%20Katzrin"
+          target="_blank"
+          rel="noopener"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-primary text-on-primary font-label text-label-sm hover:bg-primary-container active:scale-95 transition-transform transition-colors duration-state-change"
+        >
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">directions</span>
+          <span>Open in Waze</span>
+        </a>
+      </div>
+
+      <nav aria-label="Footer secondary navigation" class="grid grid-cols-2 gap-gutter-sm font-label text-label-lg">
+        <a href="#top" class="hover:text-inverse-primary transition-colors duration-state-change">About Us</a>
+        <a href="#top" class="hover:text-inverse-primary transition-colors duration-state-change">Soldiers &amp; IDF</a>
+        <a href="#top" class="hover:text-inverse-primary transition-colors duration-state-change">Camps</a>
+        <a href="#top" class="hover:text-inverse-primary transition-colors duration-state-change">Accessibility</a>
+      </nav>
+
+      <div class="pt-gutter-md border-t border-outline flex flex-col gap-gutter-xs font-body text-body-md">
+        <span>Delek Mall, Katzrin · Glatt Kosher · Closed Shabbat &amp; Chagim</span>
+        <span dir="ltr" class="tabular-nums">+972-58-497-6543 · alan@go-land.co.il</span>
+      </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button (Mobile-First) -->
+    <a
+      href="https://wa.me/972584976543"
+      target="_blank"
+      rel="noopener"
+      aria-label="Chat with GO.Land on WhatsApp"
+      class="fixed bottom-5 right-5 z-40 inline-flex items-center justify-center w-14 h-14 rounded-full bg-secondary text-on-secondary shadow-xl hover:scale-110 active:scale-95 transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-warm"
+    >
+      <span class="animate-pulse-ring absolute inset-0 rounded-full bg-secondary"></span>
+      <span class="material-symbols-outlined text-headline-md relative" aria-hidden="true">chat</span>
+    </a>
+
+  </div>
+
+  <script>
+    (function () {
+      // Mobile Drawer
+      const drawer = document.getElementById('mobileDrawer');
+      const openBtn = document.getElementById('menuOpenBtn');
+      const closeBtn = document.getElementById('menuCloseBtn');
+      const backdrop = document.getElementById('drawerBackdrop');
+      const drawerLinks = document.querySelectorAll('.drawer-link');
+
+      function setDrawer(open) {
+        drawer.hidden = !open;
+      }
+      openBtn?.addEventListener('click', () => setDrawer(true));
+      closeBtn?.addEventListener('click', () => setDrawer(false));
+      backdrop?.addEventListener('click', () => setDrawer(false));
+      drawerLinks.forEach((link) => link.addEventListener('click', () => setDrawer(false)));
+
+      // Activity Pillar Filter Tabs
+      const tabs = document.querySelectorAll('.pillar-tab');
+      const cards = document.querySelectorAll('.pillar-card');
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const filter = tab.getAttribute('data-filter');
+          tabs.forEach((t) => {
+            const active = t === tab;
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+            t.classList.toggle('bg-primary', active);
+            t.classList.toggle('text-on-primary', active);
+            t.classList.toggle('bg-surface-container-high', !active);
+            t.classList.toggle('text-on-surface', !active);
+          });
+          cards.forEach((card) => {
+            const match = filter === 'all' || card.getAttribute('data-pillar') === filter;
+            card.hidden = !match;
+          });
+        });
+      });
+
+      // Party Laser Tag Add-on Interactive Preview
+      const laserToggle = document.getElementById('laserAddonToggle');
+      const birthdayPrice = document.getElementById('birthdayPrice');
+      const birthdaySub = document.getElementById('birthdaySub');
+      const barMitzvahPrice = document.getElementById('barMitzvahPrice');
+      const barMitzvahSub = document.getElementById('barMitzvahSub');
+
+      laserToggle?.addEventListener('change', () => {
+        if (laserToggle.checked) {
+          birthdayPrice.textContent = '₪2,700';
+          birthdaySub.textContent = 'Includes Laser Tag add-on (+₪700)';
+          barMitzvahPrice.textContent = '₪7,750';
+          barMitzvahSub.textContent = 'Includes Laser Tag add-on (+₪1,750)';
+        } else {
+          birthdayPrice.textContent = '₪2,000';
+          birthdaySub.textContent = 'Opening price (+₪700 Laser Tag)';
+          barMitzvahPrice.textContent = '₪6,000';
+          barMitzvahSub.textContent = 'Opening price (+₪1,750 Laser Tag)';
+        }
+      });
+
+      // Birthday Club Month Reveal
+      const bdayCheck = document.getElementById('birthdayClubCheck');
+      const bdayWrap = document.getElementById('birthdayMonthWrap');
+      bdayCheck?.addEventListener('change', () => {
+        bdayWrap.hidden = !bdayCheck.checked;
+      });
+
+      // Form Submit Confirmation
+      const form = document.getElementById('openingForm');
+      const success = document.getElementById('formSuccess');
+      form?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        success.hidden = false;
+        form.reset();
+        bdayWrap.hidden = true;
+      });
+
+      // Bilingual EN <-> Hebrew RTL Switcher (GO.Land stays in Latin letters)
+      const langToggle = document.getElementById('langToggle');
+      const copy = {
+        en: {
+          dir: 'ltr',
+          lang: 'en',
+          headerLoc: 'Katzrin · Golan Heights',
+          openingBadge: 'Opening Summer 2028 · Katzrin',
+          tagline: 'Where Golanis Get Together',
+          heroLead: 'The Golan finally has a place to gather. Ten bowling lanes, a multiplayer VR arena, a laser tag arena and a Glatt kosher meat kitchen and bar, all under one roof in Katzrin.',
+          heroSub: "Bring the kids on a weekday afternoon. Meet your friends on a Saturday night. Celebrate a birthday or a bar mitzvah without driving to Tiberias. Bring your team, your class or your unit. Whoever you're with, there's something here for everyone of them.",
+          ctaBookParty: 'Book a Party',
+          ctaPlanEvent: 'Plan an Event',
+          ctaPrices: 'See Prices & Hours',
+          pillarsTitle: 'Four ways to play',
+          pillarsIntro: 'Pick a lane. All of them are inside the same warm building, with the same great food.'
+        },
+        he: {
+          dir: 'rtl',
+          lang: 'he',
+          headerLoc: 'קצרין · רמת הגולן',
+          openingBadge: 'פתיחה בקיץ 2028 · קצרין',
+          tagline: 'איפה שהגולנים נפגשים',
+          heroLead: 'סוף סוף יש לגולן מקום להיפגש. עשרה מסלולי באולינג, זירת VR מרובת משתתפים, זירת לייזר טאג ומטבח בשרי כשר גלאט ובר — הכל תחת קורת גג אחת בקצרין.',
+          heroSub: 'בואו עם הילדים אחר הצהריים, תיפגשו עם חברים במוצ״ש, או תחגגו יום הולדת ובר מצווה בלי לנסוע עד טבריה. תביאו את הצוות, הכיתה או היחידה — יש כאן משהו לכולם.',
+          ctaBookParty: 'הזמינו מסיבה',
+          ctaPlanEvent: 'תכננו אירוע',
+          ctaPrices: 'מחירים ושעות',
+          pillarsTitle: 'ארבע דרכים לשחק',
+          pillarsIntro: 'בחרו מסלול. הכל נמצא באותו מבנה חמים, עם אותו אוכל מעולה.'
+        }
+      };
+
+      let currentLang = 'en';
+      langToggle?.addEventListener('click', () => {
+        currentLang = currentLang === 'en' ? 'he' : 'en';
+        const dict = copy[currentLang];
+        document.documentElement.setAttribute('dir', dict.dir);
+        document.documentElement.setAttribute('lang', dict.lang);
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const key = el.getAttribute('data-i18n');
+          if (dict[key]) el.textContent = dict[key];
+        });
+      });
+
+      // Scroll Reveal Observer
+      const sections = document.querySelectorAll('.reveal-section');
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08 });
+        sections.forEach((s) => io.observe(s));
+      } else {
+        sections.forEach((s) => s.classList.add('is-visible'));
+      }
+    })();
+  </script>
+</body>
+</html>

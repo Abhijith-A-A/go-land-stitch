@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact, About &amp; Accessibility — GO.Land</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @keyframes pulseRing { 0% { transform: scale(0.95); opacity: 0.7; } 70% { transform: scale(1.28); opacity: 0; } 100% { transform: scale(1.28); opacity: 0; } }
+    .animate-pulse-ring { animation: pulseRing 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+    @media (prefers-reduced-motion: reduce) { .animate-pulse-ring { animation: none !important; } }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen w-full max-w-md mx-auto bg-surface relative overflow-x-hidden flex flex-col">
+
+    <header class="sticky top-0 z-40 bg-surface-container-low border-b border-outline-variant px-page-margin py-3 flex items-center justify-between gap-gutter-sm shadow-sm">
+      <a href="../home/GO.LandHome.html" class="flex items-center gap-gutter-sm rounded-md">
+        <div class="w-9 h-9 rounded-full bg-primary flex items-center justify-center text-on-primary">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">call</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-headline text-headline-md text-on-surface leading-none" dir="ltr">GO.Land</span>
+          <span class="font-label text-label-sm text-primary">Katzrin · Golan Heights</span>
+        </div>
+      </a>
+      <div class="flex items-center gap-gutter-sm">
+        <button id="langToggle" type="button" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-surface-container-high border border-outline-variant text-on-surface active:scale-95 transition-transform duration-state-change">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">translate</span>
+          <span class="font-label text-label-sm">עב / EN</span>
+        </button>
+        <button id="menuOpenBtn" type="button" aria-label="Open navigation menu" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-container-high text-on-surface hover:bg-primary hover:text-on-primary active:scale-95 transition-transform duration-state-change">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </header>
+
+    <div id="mobileDrawer" hidden class="fixed inset-0 z-50 flex justify-end">
+      <div id="drawerBackdrop" class="fixed inset-0 bg-basalt-deep/60"></div>
+      <nav aria-label="Main navigation" class="relative z-10 w-80 max-w-full bg-surface-container-low min-h-screen p-gutter-lg flex flex-col gap-gutter-md shadow-xl border-l border-outline-variant overflow-y-auto">
+        <div class="flex items-center justify-between pb-gutter-sm border-b border-outline-variant">
+          <span class="font-headline text-headline-md text-on-surface" dir="ltr">GO.Land</span>
+          <button id="menuCloseBtn" type="button" aria-label="Close navigation menu" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-container-high text-on-surface">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <ul class="flex flex-col gap-gutter-xs font-label text-label-lg">
+          <li><a href="../home/GO.LandHome.html" class="block px-3 py-2.5 rounded-DEFAULT hover:bg-surface-container-high">Home</a></li>
+          <li><a href="../bowling/Bowling.html" class="block px-3 py-2.5 rounded-DEFAULT hover:bg-surface-container-high">Bowling</a></li>
+          <li><a href="../vr-arena/VRArena.html" class="block px-3 py-2.5 rounded-DEFAULT hover:bg-surface-container-high">VR Arena</a></li>
+          <li><a href="../laser-tag/LaserTag.html" class="block px-3 py-2.5 rounded-DEFAULT hover:bg-surface-container-high">Laser Tag</a></li>
+          <li><a href="../parties/Parties.html" class="block px-3 py-2.5 rounded-DEFAULT hover:bg-surface-container-high">Parties</a></li>
+          <li><a href="../groups-events/GroupsEvents.html" class="block px-3 py-2.5 rounded-DEFAULT hover:bg-surface-container-high">Groups &amp; Events</a></li>
+          <li><a href="../food-bar/FoodBar.html" class="block px-3 py-2.5 rounded-DEFAULT hover:bg-surface-container-high">Food &amp; Bar</a></li>
+          <li><a href="../prices-hours/PricesHours.html" class="block px-3 py-2.5 rounded-DEFAULT hover:bg-surface-container-high">Prices &amp; Hours</a></li>
+          <li><a href="../contact-about/ContactAbout.html" class="block px-3 py-2.5 rounded-DEFAULT bg-gold-container/50 text-on-gold-container">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <main class="flex-1 flex flex-col gap-gutter-xl pb-24">
+      <!-- About Us -->
+      <section class="px-page-margin pt-gutter-md flex flex-col gap-gutter-sm">
+        <h1 class="font-headline text-display-lg-mobile text-on-surface" data-design-text-token="display-lg-mobile">Built by neighbors, for neighbors.</h1>
+        <p class="font-body text-body-lg text-on-surface-variant text-pretty">
+          GO.Land was founded by Alan and Chana Frazin, longtime Golan residents who wanted somewhere close to home where their own family, and yours, could get together. Every choice we make starts with one question: would we bring our own kids here?
+        </p>
+        <p class="font-body text-body-md text-on-surface">
+          We hire locally, buy locally, keep a Glatt kosher kitchen and Shabbat-observant hours, and give 10% of our positive cash flow to charity. We are building for the residents, not for transient tourism.
+        </p>
+      </section>
+
+      <!-- Location & Quick Tap Actions -->
+      <section class="px-page-margin flex flex-col gap-gutter-sm">
+        <div class="rounded-lg bg-surface-container-low p-gutter-md border border-outline-variant flex flex-col gap-gutter-sm">
+          <h2 class="font-title text-title-lg text-on-surface">GO.Land · Delek Mall, Katzrin</h2>
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <a href="https://waze.com/ul?q=Delek%20Mall%20Katzrin" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-1.5 py-2.5 rounded-full bg-primary text-on-primary font-label text-label-sm">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">directions</span> Waze
+            </a>
+            <a href="https://maps.google.com/?q=Delek+Mall+Katzrin" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-1.5 py-2.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">map</span> Google Maps
+            </a>
+          </div>
+          <p class="font-body text-body-md text-on-surface-variant">
+            Phone / WhatsApp: <span dir="ltr" class="tabular-nums">+972-58-497-6543</span><br>
+            Email: alan@go-land.co.il · Facebook, Instagram, TikTok: GO.Land
+          </p>
+        </div>
+      </section>
+
+      <!-- Contact Form -->
+      <section class="px-page-margin">
+        <div class="rounded-xl bg-surface-container p-gutter-lg border border-outline-variant shadow-sm flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-headline-md text-on-surface">Send us a message</h2>
+          <form id="contactForm" class="flex flex-col gap-gutter-md">
+            <input type="text" required placeholder="Name" class="w-full rounded-DEFAULT bg-surface-container-lowest border border-outline px-gutter-md py-3 font-body text-body-md">
+            <input type="tel" required placeholder="Phone" inputmode="tel" class="w-full rounded-DEFAULT bg-surface-container-lowest border border-outline px-gutter-md py-3 font-body text-body-md">
+            <input type="email" required placeholder="Email" inputmode="email" class="w-full rounded-DEFAULT bg-surface-container-lowest border border-outline px-gutter-md py-3 font-body text-body-md">
+            <textarea rows="3" required placeholder="What you're planning" class="w-full rounded-DEFAULT bg-surface-container-lowest border border-outline px-gutter-md py-3 font-body text-body-md"></textarea>
+            <input type="date" class="w-full rounded-DEFAULT bg-surface-container-lowest border border-outline px-gutter-md py-3 font-body text-body-md">
+            <button type="submit" class="w-full py-3.5 rounded-full bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container active:scale-95 transition-transform duration-state-change">Send Message</button>
+            <div id="contactSuccess" hidden role="status" class="p-3 rounded-DEFAULT bg-secondary-container text-on-secondary-container font-body text-body-md">
+              Message sent to alan@go-land.co.il!
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- Accessibility Statement -->
+      <section class="px-page-margin">
+        <div class="rounded-lg bg-surface-container-low p-gutter-md border border-outline-variant flex flex-col gap-gutter-xs">
+          <h2 class="font-title text-title-md text-on-surface">Accessibility Statement</h2>
+          <p class="font-body text-body-md text-on-surface-variant">
+            GO.Land is committed to making our lodge and website welcoming for every guest. For accessibility inquiries, contact: <span class="font-mono text-primary">[ACCESSIBILITY COORDINATOR CONTACT]</span>.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bg-inverse-surface text-inverse-on-surface px-page-margin py-gutter-xl flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between">
+        <span class="font-headline text-headline-md" dir="ltr">GO.Land</span>
+        <a href="https://waze.com/ul?q=Delek%20Mall%20Katzrin" target="_blank" rel="noopener" class="px-3.5 py-2 rounded-full bg-primary text-on-primary font-label text-label-sm">Open in Waze</a>
+      </div>
+      <span class="font-body text-body-md">Delek Mall, Katzrin · +972-58-497-6543</span>
+    </footer>
+
+    <a href="https://wa.me/972584976543" target="_blank" rel="noopener" aria-label="Chat with GO.Land on WhatsApp" class="fixed bottom-5 right-5 z-40 inline-flex items-center justify-center w-14 h-14 rounded-full bg-secondary text-on-secondary shadow-xl hover:scale-110 active:scale-95 transition-transform duration-state-change">
+      <span class="animate-pulse-ring absolute inset-0 rounded-full bg-secondary"></span>
+      <span class="material-symbols-outlined text-headline-md relative" aria-hidden="true">chat</span>
+    </a>
+  </div>
+
+  <script>
+    (function () {
+      const drawer = document.getElementById('mobileDrawer');
+      document.getElementById('menuOpenBtn')?.addEventListener('click', () => { drawer.hidden = false; });
+      document.getElementById('menuCloseBtn')?.addEventListener('click', () => { drawer.hidden = true; });
+      document.getElementById('drawerBackdrop')?.addEventListener('click', () => { drawer.hidden = true; });
+      document.getElementById('langToggle')?.addEventListener('click', () => {
+        const html = document.documentElement;
+        html.setAttribute('dir', html.getAttribute('dir') === 'rtl' ? 'ltr' : 'rtl');
+      });
+      document.getElementById('contactForm')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        document.getElementById('contactSuccess').hidden = false;
+        e.target.reset();
+      });
+    })();
+  </script>
+</body>
+</html>
